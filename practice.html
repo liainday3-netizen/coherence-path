@@ -1,0 +1,883 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#04030e">
+<meta name="description" content="The Coherence Path — an eight-tier breath practice. Coherence measured from your own breathing.">
+<title>The Coherence Path — An Eight-Tier Practice</title>
+<style>
+  :root{
+    color-scheme:dark;
+    --bg:#04030e; --surface:#0d0a20; --text:#f2eeff; --muted:#a49bc4; --border:#272042; --brand:#7c5cff;
+    --font-display:Georgia,"Times New Roman",serif;
+    --good:#8effa8; --warn:#ffd56a; --bad:#ff7a8a;
+  }
+  *{box-sizing:border-box}
+  html{background:var(--bg);min-height:100%}
+  body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,#1a0f3d 0,transparent 55%),var(--bg);
+    color:var(--text);font-family:Inter,ui-rounded,"Avenir Next",system-ui,-apple-system,"Segoe UI",sans-serif;
+    -webkit-font-smoothing:antialiased}
+  .shell{width:min(940px,100%);margin:0 auto;padding:clamp(16px,4vw,40px) clamp(14px,4vw,34px) 60px}
+  header.page-header{margin-bottom:1.8rem}
+  .eyebrow{font-size:.66rem;letter-spacing:.22em;text-transform:uppercase;color:#c9b8ff;font-weight:800;margin:0}
+  h1{font-family:var(--font-display);font-weight:400;font-size:clamp(2rem,6.4vw,3.4rem);
+    line-height:1.03;letter-spacing:-.02em;margin:.3rem 0 .7rem;text-shadow:0 0 50px #7c5cff33}
+  .lede{color:#d8d0f2;font-size:clamp(.92rem,2vw,1.06rem);line-height:1.65;max-width:62ch;margin:0}
+  h2{font-family:var(--font-display);font-weight:400;font-size:clamp(1.3rem,3.4vw,1.7rem);
+    letter-spacing:-.015em;margin:0 0 .5rem}
+  h3{font-family:var(--font-display);font-weight:400;font-size:1.05rem;margin:1rem 0 .35rem}
+  .section{margin-top:2.6rem}
+  p{line-height:1.7}
+  .muted{color:var(--muted);font-size:.85rem;line-height:1.62}
+  a{color:#cbbcff}
+
+  .hud{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:.8rem;margin-bottom:1.2rem}
+  .hud .h{border:1px solid var(--border);border-radius:13px;padding:.9rem 1.05rem;
+    background:linear-gradient(160deg,#ffffff09,transparent),var(--surface);position:relative;overflow:hidden}
+  .hud .h:before{content:"";position:absolute;inset:0 0 auto 0;height:2px;background:linear-gradient(90deg,var(--accent,#7c5cff),transparent)}
+  .hud .h b{display:block;font-family:var(--font-display);font-size:1.55rem;line-height:1.12;
+    font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+  .hud .h span{font-size:.64rem;text-transform:uppercase;letter-spacing:.11em;color:var(--muted);
+    display:block;margin-top:.15rem}
+  .hud .h span i{font-style:normal;color:var(--text)}
+
+  .stage{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--border);
+    background:radial-gradient(ellipse at 50% 40%,#1c1142 0,#070419 62%,#04030e 100%);
+    padding:clamp(1.1rem,3.5vw,2rem);
+    box-shadow:inset 0 1px 0 #ffffff12,0 24px 60px #00000055}
+  .stage:after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+    background:radial-gradient(ellipse at 50% 0%,#7c5cff1f,transparent 58%)}
+  #field{position:absolute;inset:0;width:100%;height:100%;opacity:.5}
+  .stage .inner{position:relative;z-index:2}
+  .orbwrap{position:relative;aspect-ratio:1;max-width:min(400px,78vw);margin:.6rem auto 0}
+  .orbwrap canvas{width:100%;height:100%;display:block}
+  .phase{text-align:center;font-family:var(--font-display);font-size:clamp(1.5rem,4.6vw,2.3rem);
+    min-height:1.3em;letter-spacing:-.01em;text-shadow:0 0 34px #7c5cff55;transition:color .6s}
+  .sub{text-align:center;color:var(--muted);font-size:.86rem;min-height:1.4em;
+    margin:.25rem 0 0;letter-spacing:.005em}
+  .ring{max-width:400px;margin:1rem auto 0;height:4px;background:#ffffff10;border-radius:99px;overflow:hidden}
+  .ring span{display:block;height:100%;width:0;border-radius:99px;
+    background:linear-gradient(90deg,#5cf6ff,#7c5cff,#ff7ad9);
+    box-shadow:0 0 14px #7c5cff88;transition:width .4s linear}
+  .count{text-align:center;color:var(--muted);font-size:.74rem;margin-top:.45rem;
+    font-variant-numeric:tabular-nums;letter-spacing:.06em}
+  .ctrls{display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center;margin-top:1rem}
+  button{font:inherit;color:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--border);
+    background:#ffffff08;padding:.6rem 1rem;font-size:.85rem;min-height:44px;transition:.16s}
+  button:hover{background:#ffffff14;border-color:#ffffff33}
+  button:focus-visible{outline:3px solid #5cf6ff;outline-offset:2px}
+  button.primary{background:linear-gradient(110deg,#ffe894,#ffc45c);color:#2a1537;font-weight:800;
+    border:0;box-shadow:0 4px 0 #a96629}
+  button.primary:active{transform:translateY(2px);box-shadow:0 2px 0 #a96629}
+  .chip{border:1px solid var(--border);background:#ffffff08;border-radius:99px;padding:.4rem .8rem;
+    font-size:.76rem;min-height:0}
+  .chip[aria-pressed="true"]{border-color:var(--brand);background:#7c5cff1f;color:var(--text)}
+  .pick{display:flex;gap:.4rem;flex-wrap:wrap;justify-content:center;margin-top:.6rem}
+  .volrow{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap;font-size:.82rem;margin-top:.45rem}
+  .volrow input[type=range]{flex:1;min-width:120px;accent-color:#ffd56a}
+
+  .kv{display:flex;justify-content:space-between;gap:1rem;padding:.4rem 0;
+    border-bottom:1px dashed var(--border);font-size:.84rem}
+  .kv:last-of-type{border-bottom:0}
+  .kv b{font-variant-numeric:tabular-nums;font-weight:600;letter-spacing:-.01em}
+  .meter{height:7px;border-radius:99px;background:#ffffff12;overflow:hidden;margin:.6rem 0;
+    box-shadow:inset 0 1px 2px #00000066}
+  .meter span{display:block;height:100%;border-radius:99px;
+    background:linear-gradient(90deg,#5cf6ff,#7c5cff,#ff7ad9);transition:width .5s}
+
+  .tier{display:flex;gap:.7rem;align-items:center;border:1px solid var(--border);border-radius:12px;
+    padding:.72rem .9rem;background:linear-gradient(120deg,#ffffff06,transparent),var(--surface);
+    font-size:.83rem;position:relative;overflow:hidden;transition:border-color .2s,transform .2s}
+  .tier:hover{transform:translateX(2px)}
+  .tier .num{flex:0 0 auto;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;
+    font-size:.7rem;font-weight:700;border:1px solid var(--border);color:var(--muted)}
+  .tier .nm{flex:1;min-width:0}
+  .tier .nm b{display:block;font-family:var(--font-display);font-size:.98rem;font-weight:400}
+  .tier .nm i{font-style:normal;font-size:.73rem;color:var(--muted);display:block}
+  .tier .gate{flex:0 0 auto;font-size:.72rem;color:var(--muted);font-variant-numeric:tabular-nums}
+  .tier.done{border-color:#8effa855}
+  .tier.done .num{background:var(--good);color:#04120a;border-color:transparent}
+  .tier.now{border-color:var(--brand);box-shadow:0 0 0 1px var(--brand) inset}
+  .tier.now .num{border-color:var(--brand);color:var(--text)}
+  .tier.locked .nm b{color:var(--muted)}
+
+  .card{border:1px solid var(--border);border-radius:14px;padding:1.1rem;
+    background:linear-gradient(150deg,#ffffff07,transparent),var(--surface);--accent:var(--brand)}
+  .card h3{margin:.1rem 0 .4rem}
+  .grid{display:grid;gap:.9rem}
+  .cols-2{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+  .cols-3{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+  .stack p{font-size:.87rem;color:var(--muted);line-height:1.68;margin:.4rem 0 0}
+  .callout{border:1px solid var(--border);border-left:3px solid var(--brand);border-radius:12px;
+    padding:.9rem 1.05rem;background:#ffffff06;margin-top:1rem}
+  .callout p{margin:0;font-size:.86rem;line-height:1.65;color:#ddd6f4}
+  .callout.warn{border-left-color:var(--warn)}
+  .callout.info{border-left-color:#5cf6ff}
+  .eq{font-family:ui-monospace,monospace;background:#0a0720;border:1px solid var(--border);
+    border-left:3px solid #7c5cff;border-radius:10px;padding:.85rem 1rem;
+    margin:.9rem 0;overflow-x:auto;font-size:.845rem;line-height:1.85;color:#e8e2ff;
+    white-space:pre-wrap;letter-spacing:.01em}
+  .status{color:var(--muted);font-size:.82rem;line-height:1.55}
+
+  .quest{border:1px solid var(--border);border-radius:13px;padding:.9rem 1.05rem;
+    background:linear-gradient(120deg,#ffffff06,transparent),var(--surface);
+    display:flex;gap:.85rem;align-items:flex-start;position:relative;overflow:hidden;
+    --accent:#7c5cff;transition:border-color .2s}
+  .quest:before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:var(--accent)}
+  .quest .qbox{flex:0 0 auto;width:22px;height:22px;border-radius:7px;border:1px solid var(--border);
+    display:grid;place-items:center;font-size:.72rem;color:var(--muted)}
+  .quest.on .qbox{background:var(--good);border-color:transparent;color:#04120a}
+  .quest .qbody{flex:1;min-width:0}
+  .quest .qbody b{display:block;font-size:.885rem;font-weight:600;letter-spacing:-.005em}
+  .quest .qbody i{font-style:normal;font-size:.735rem;color:var(--muted);
+    display:block;margin-top:.12rem;line-height:1.45}
+  .quest .qr{flex:0 0 auto;font-size:.7rem;font-variant-numeric:tabular-nums;
+    color:var(--warn);letter-spacing:.04em;padding-top:.05rem}
+  .quest.done{opacity:.55}
+
+  .badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:.6rem;margin-top:.9rem}
+  .badge{aspect-ratio:1;border:1px solid var(--border);border-radius:14px;display:grid;place-items:center;
+    text-align:center;padding:.45rem;background:linear-gradient(150deg,#ffffff07,transparent),var(--surface);
+    position:relative;transition:transform .2s,border-color .2s}
+  .badge:hover{transform:translateY(-2px)}
+  .badge .bi{font-size:1.5rem;line-height:1;filter:grayscale(1) opacity(.28)}
+  .badge .bl{font-size:.6rem;color:var(--muted);line-height:1.25;margin-top:.25rem}
+  .badge.got{border-color:#ffd56a66;background:linear-gradient(155deg,#ffd56a14,transparent),var(--surface)}
+  .badge.got .bi{filter:none;text-shadow:0 0 14px #ffd56a88}
+  .badge.got .bl{color:var(--text)}
+
+  .ring2{display:flex;gap:1.4rem;align-items:center;justify-content:center;flex-wrap:wrap;margin:.4rem 0}
+  .ring2 .rr{text-align:center}
+  .ring2 .rr b{display:block;font-family:var(--font-display);font-size:1.4rem;font-variant-numeric:tabular-nums}
+  .ring2 .rr span{font-size:.62rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+  .streakdots{display:flex;gap:4px;justify-content:center;margin-top:.5rem;flex-wrap:wrap}
+  .streakdots i{width:9px;height:9px;border-radius:50%;background:#ffffff14;border:1px solid var(--border)}
+  .streakdots i.on{background:var(--warn);border-color:transparent;box-shadow:0 0 8px #ffd56a88}
+
+  .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:.7rem}
+  .cal i{aspect-ratio:1;border-radius:7px;background:#ffffff0d;border:1px solid var(--border);
+    display:grid;place-items:center;font-size:.6rem;color:#5d5578;font-style:normal}
+  .cal i.on{background:linear-gradient(140deg,#7c5cff,#ff7ad9);border-color:transparent;color:#fff;
+    box-shadow:0 0 10px #7c5cff66}
+  .cal i.today{outline:2px solid var(--brand);outline-offset:1px}
+
+  .flash{animation:flashy .7s ease-out}
+  @keyframes flashy{0%{box-shadow:0 0 0 0 #ffd56a88}100%{box-shadow:0 0 0 22px #ffd56a00}}
+  .toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,26px);opacity:0;z-index:60;
+    background:#fff5d4;color:#221034;padding:.75rem 1.15rem;border-radius:12px;font-size:.83rem;
+    font-weight:600;max-width:calc(100% - 32px);text-align:center;transition:.3s;pointer-events:none;
+    box-shadow:0 14px 40px #000a}
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+  .bar2{height:6px;border-radius:99px;background:#ffffff12;overflow:hidden;margin-top:.3rem}
+  .bar2 span{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#5cf6ff,#ffd56a);transition:width .5s}
+
+  .row{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}
+  footer{margin-top:3rem;padding-top:1.4rem;border-top:1px solid var(--border);
+    color:#6f6687;font-size:.74rem;line-height:1.75}
+  footer a{color:#a89dc8}
+  @media(max-width:520px){.hud{grid-template-columns:repeat(2,1fr)}}
+  @media(prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+  }
+</style>
+</head>
+<body>
+<main class="shell">
+
+<header class="page-header">
+  <p class="eyebrow">An eight-tier practice</p>
+  <h1>The Coherence Path</h1>
+  <p class="lede">A structured awakening practice built on real physiology. Each session measures your own steadiness against a fixed standard, and eight tiers unlock as that standard is met. The mechanism is measurable; the quantum language is honest metaphor, and the page marks exactly where the line falls.</p>
+</header>
+
+<section class="section" id="hud">
+  <div class="hud">
+    <div class="h" style="--accent:#ffd56a"><b id="hTier">1</b><span>Tier · <i id="hTierName">Arrival</i></span></div>
+    <div class="h" style="--accent:#5cf6ff"><b id="hCoh">—</b><span>Coherence achieved</span></div>
+    <div class="h" style="--accent:#ff7ad9"><b id="hGate">50%</b><span>Gate for next tier</span></div>
+    <div class="h" style="--accent:#8effa8"><b id="hStreak">0</b><span>Day streak</span></div>
+  </div>
+</section>
+
+<section class="section" id="stage">
+  <div class="stage">
+    <canvas id="field" aria-hidden="true"></canvas>
+    <div class="inner">
+      <div class="orbwrap"><canvas id="orb" role="img" aria-label="A glowing sphere that expands with your in-breath and contracts with your out-breath"></canvas></div>
+      <p class="phase" id="phase" aria-live="polite">Ready when you are</p>
+      <p class="sub" id="sub">Sit upright. Let the body be still and the breath be quiet.</p>
+      <div class="ring"><span id="ringBar"></span></div>
+      <p class="count" id="count">0:00 · cycle 0 · coherence —</p>
+      <div class="ctrls" role="group" aria-label="Session controls">
+        <button class="primary" id="begin">Begin session</button>
+        <button id="pause">Pause</button>
+        <button id="endBtn">End</button>
+        <button id="voiceBtn" aria-pressed="true">Guidance: on</button>
+      </div>
+      <div class="pick" role="group" aria-label="Protocol">
+        <button class="chip" data-proto="ground" aria-pressed="true">Grounding 4·4·6</button>
+        <button class="chip" data-proto="coherence" aria-pressed="false">Resonance 5·5</button>
+        <button class="chip" data-proto="field" aria-pressed="false">Field 6·2·7</button>
+        <button class="chip" data-proto="release" aria-pressed="false">Release 4·7·8</button>
+      </div>
+      <div class="pick" role="group" aria-label="Length">
+        <button class="chip" data-len="3" aria-pressed="false">3 min</button>
+        <button class="chip" data-len="5" aria-pressed="true">5 min</button>
+        <button class="chip" data-len="11" aria-pressed="false">11 min</button>
+        <button class="chip" data-len="0" aria-pressed="false">Open</button>
+      </div>
+      <div class="volrow" style="max-width:400px;margin-left:auto;margin-right:auto">
+        <span class="muted">Tone</span><input id="vol" type="range" min="0" max="100" value="45">
+        <span class="muted">Voice</span><input id="vvol" type="range" min="0" max="100" value="65">
+      </div>
+    </div>
+  </div>
+
+  <div class="callout info">
+    <p><strong>How coherence is measured.</strong> Every session samples the timing of your in-breath and out-breath. Coherence is the fraction of your cycles whose breath rate sits within the resonance band — 4.5 to 6.5 breaths per minute — where respiratory sinus arrhythmia is largest. It is computed from your own breathing and your own clock, not asserted.</p>
+  </div>
+</section>
+
+<section class="section" id="quests">
+  <h2>Today</h2>
+  <p class="muted">Three small practices, refreshed each day at midnight. They give the sitting a shape, not a chore — missing one costs you that day's bonus and nothing else.</p>
+  <div id="questList" style="display:flex;flex-direction:column;gap:.5rem;margin-top:.9rem"></div>
+  <div class="kv" style="margin-top:1rem"><span>Today's progress</span><b id="qProg">0 / 3</b></div>
+  <div class="bar2"><span id="qBar" style="width:0%"></span></div>
+  <p class="status" id="qStatus" role="status" style="margin-top:.6rem">Complete all three for a bonus and a longer daily streak.</p>
+</section>
+
+<section class="section" id="streaks">
+  <h2>Coming back</h2>
+  <div class="ring2">
+    <div class="rr"><b id="nbDay">0</b><span>Day streak</span></div>
+    <div class="rr"><b id="nbWeek">0</b><span>Week streak</span></div>
+    <div class="rr"><b id="nbFree">0</b><span>Best free streak</span></div>
+  </div>
+  <div class="streakdots" id="dots" aria-label="Recent days"></div>
+  <div class="grid cols-3" style="margin-top:1.1rem">
+    <div class="card"><h3>Day streak</h3><p>Any session of one minute or more keeps it alive. A missed day resets it to zero.</p></div>
+    <div class="card"><h3>Week streak</h3><p>Counts up when you sit on at least four different days within a rolling seven. Longer windows, harder to break.</p></div>
+    <div class="card"><h3>Free streak</h3><p>Consecutive days with no prompts, notifications or nudges needed — you came back on your own. This is the one worth protecting.</p></div>
+  </div>
+</section>
+
+<section class="section" id="badges">
+  <h2>Marks of progress</h2>
+  <p class="muted">Twelve marks, earned by practising rather than by paying. Each one records something you actually did.</p>
+  <div class="badges" id="badgeGrid"></div>
+  <p class="muted" id="badgeCount" style="margin-top:.8rem">None earned yet.</p>
+</section>
+
+<section class="section" id="ladder">
+  <h2>The eight tiers</h2>
+  <p class="muted">Each tier has a gate: the coherence fraction you must reach in a single session of at least the stated length. Gates tighten as you climb, so the standard rises rather than the goalposts moving with you.</p>
+  <div id="tierList" style="display:flex;flex-direction:column;gap:.5rem;margin-top:1rem"></div>
+  <div class="meter" style="margin-top:1.1rem"><span id="tierBar" style="width:0%"></span></div>
+  <p class="muted" id="tierNote">Begin a session to establish your first measurement.</p>
+</section>
+
+<section class="section" id="physics">
+  <h2>What is actually happening</h2>
+  <p class="lede" style="font-size:.95rem">The practice has two layers: a physiological mechanism that is measured, and a quantum vocabulary that is borrowed. Knowing which is which is part of using it well.</p>
+  <div class="grid cols-2">
+    <div class="stack">
+      <h3>The measured mechanism</h3>
+      <p>Breathing at roughly 5.5 breaths per minute maximises respiratory sinus arrhythmia — the natural speeding of the heart on the in-breath and slowing on the out-breath, carried by the vagus nerve. This is the most reproducible finding in breath research, and it is why the resonance protocol uses equal five-count phases: it lands the cycle at about 6 breaths per minute.</p>
+      <p>The picture is not mystical. A longer, slower exhale increases vagal tone; that shifts autonomic balance toward parasympathetic activity, which lowers heart rate and is associated with a calmer, more attentive state. Your coherence number measures how steadily you held that pattern.</p>
+    </div>
+    <div class="stack">
+      <h3>Where the quantum part is metaphor</h3>
+      <p>Quantum coherence is a real, measurable property of physical qubits — electrons in a transmon, ions in a trap — and it decays exponentially with a time constant T₂. That physics is real and documented elsewhere. It is not a property of a person's attention.</p>
+      <p>What the tiers borrow is the arithmetic: superposition as holding more than one possibility before choosing, interference as the way attention amplifies or cancels, decoherence as distraction, and a measurement as a decision that settles a state. These are genuine structural parallels and useful frames for practice. They are not claims that your mind is a quantum system, and nothing here asserts any healing effect from quantum anything.</p>
+    </div>
+  </div>
+
+  <div class="eq">coherence = cycles within 4.5–6.5 breaths/min ÷ total cycles
+resonance target ≈ 5.5 breaths/min → 10.9 s per cycle
+T₂ (transmon) = 150 µs · T₂ (trapped ion) ≈ 4 s — thousands of times apart</div>
+
+  <div class="grid cols-3">
+    <div class="card"><h3>Superposition</h3><p>Holding several possible responses open before committing to one. Practised by pausing at the top of the in-breath.</p></div>
+    <div class="card"><h3>Interference</h3><p>Attention either reinforces a pattern or cancels it, depending on phase — the same-way and opposite-way of two amplitudes.</p></div>
+    <div class="card"><h3>Measurement</h3><p>Choosing is not neutral. Once made, it settles what follows, the way a measurement ends a superposition.</p></div>
+  </div>
+
+  <div class="callout warn">
+    <p><strong>Before you begin.</strong> Skip hold-based protocols if you are pregnant, or have a heart, respiratory or epileptic condition, panic disorder, or a trauma history that breath focus aggravates. Stop if you feel dizzy, tingly or distressed, and return to normal breathing. This is a self-regulation practice for general wellbeing. It is not medical or psychological treatment and does not replace care from a qualified professional. If you are in crisis, contact your local emergency service or a crisis line.</p>
+  </div>
+</section>
+
+<section class="section" id="log">
+  <h2>Your record</h2>
+  <div class="grid cols-2">
+    <div class="card">
+      <h3>Last fourteen days</h3>
+      <div class="cal" id="cal" aria-label="Practice days"></div>
+      <div class="kv" style="margin-top:.9rem"><span>Streak</span><b id="sStreak">0 days</b></div>
+      <div class="kv"><span>Sessions</span><b id="sSessions">0</b></div>
+      <div class="kv"><span>Minutes practised</span><b id="sMinutes">0</b></div>
+      <div class="kv"><span>Best coherence</span><b id="sBest">—</b></div>
+      <div class="kv"><span>Highest tier reached</span><b id="sTier">1</b></div>
+      <p class="status" id="status" role="status" style="margin-top:.7rem">Your record is kept in this browser on this device.</p>
+    </div>
+    <div class="card">
+      <h3>Session history</h3>
+      <div id="hist" style="font-size:.82rem;line-height:1.6;color:var(--muted)">No sessions yet. Your first measurement appears here.</div>
+      <div class="row" style="margin-top:.9rem"><button id="clearBtn">Clear my record</button></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>The Coherence Path is a self-regulation practice. It is not medical or psychological treatment and does not replace care from a qualified professional. If you are in crisis, contact your local emergency service or a crisis line.</p>
+  <p>Your record is stored only in this browser on this device. Nothing is uploaded, and there is no account.</p>
+  <p><a href="https://github.com/liainday3-netizen/coherence-path">Launch page and announcement copy</a> · <a href="https://github.com/liainday3-netizen/awakening-arcade">Physics reference and arcade</a></p>
+</footer>
+
+</main>
+<div class="toast" id="toastEl" role="status" aria-live="polite"></div>
+
+<script>
+(()=>{'use strict';
+/* THE COHERENCE PATH — one clock drives breath, orb, field and audio.
+   Coherence is computed from the user's own breath timing against the
+   published resonance band. Nothing is invented. */
+const $=id=>document.getElementById(id);
+
+const PROTOCOLS={
+  ground:   {n:'Grounding', inhale:4,hold:4,exhale:6,hold2:0,
+             lead:'Sit upright. Let the shoulders drop away from the ears.',tint:'92,246,255'},
+  coherence:{n:'Resonance', inhale:5,hold:0,exhale:5,hold2:0,
+             lead:'Let the in-breath and the out-breath become the same length.',tint:'140,255,168'},
+  field:    {n:'Field',     inhale:6,hold:2,exhale:7,hold2:0,
+             lead:'A wide breath. Let the ribs open sideways, not upward.',tint:'255,213,106'},
+  release:  {n:'Release',   inhale:4,hold:7,exhale:8,hold2:0,
+             lead:'Lying down if you can. Let the weight of the body sink.',tint:'255,154,106'}
+};
+const TIERS=[
+ {n:'Arrival',     gate:0.5000, needs:3},
+ {n:'Attention',   gate:0.6153, needs:3},
+ {n:'Steadiness',  gate:0.7178, needs:5},
+ {n:'Stillness',   gate:0.8069, needs:5},
+ {n:'Witness',     gate:0.8816, needs:7},
+ {n:'Openness',    gate:0.9406, needs:7},
+ {n:'Dissolution', gate:0.9817, needs:10},
+ {n:'Continuity',  gate:0.9999, needs:11}
+];
+const DESCR={
+  Arrival:'Sit down at all. The first honest measurement.',
+  Attention:'Notice when the mind has wandered, and come back without a story about it.',
+  Steadiness:'Hold the rhythm for five minutes without losing it more than once or twice.',
+  Stillness:'Let the breath become quiet enough that the body stops fidgeting.',
+  Witness:'Watch the breath without steering it. The counting stops mattering.',
+  Openness:'Let sounds and thoughts pass without either following or pushing them away.',
+  Dissolution:'Lose track of where the breath ends and the room begins.',
+  Continuity:'Carry the same steadiness into the rest of the day, not just the cushion.'
+};
+const RES_MIN=4.5, RES_MAX=6.5;
+
+let proto='ground', lenMin=5, running=false, started=false, elapsed=0, cycles=0,
+    voiceOn=true, acc=null, master=null, drone=null, lastPhase='', lastT=0,
+    cycleBreathRates=[], coherence=0, sessionBest=0, currentRec=null;
+
+const PHASES={inhale:'Breathe in',hold:'Hold',exhale:'Breathe out',hold2:'Rest'};
+
+const KEY='cp_state';
+let S={days:{},sessions:0,minutes:0,best:0,tier:1,history:[],freeStreak:0};
+try{const r=JSON.parse(localStorage.getItem(KEY)||'null'); if(r&&typeof r==='object') S=Object.assign(S,r);}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const today=()=>new Date().toISOString().slice(0,10);
+
+function cycleLen(){const p=PROTOCOLS[proto];return p.inhale+p.hold+p.exhale+p.hold2;}
+function phaseAt(t){
+  const p=PROTOCOLS[proto], total=cycleLen(); let x=t%total;
+  if(x<p.inhale) return{k:'inhale',p:x/p.inhale};
+  x-=p.inhale;
+  if(x<p.hold)   return{k:'hold',p:p.hold?x/p.hold:1};
+  x-=p.hold;
+  if(x<p.exhale) return{k:'exhale',p:x/p.exhale};
+  x-=p.exhale;
+  return{k:'hold2',p:p.hold2?x/p.hold2:1};
+}
+const ease=t=>t<.5?2*t*t:-1+(4-2*t)*t;
+function radiusOf(ph){
+  if(ph.k==='inhale') return .40+.60*ease(ph.p);
+  if(ph.k==='hold')   return 1;
+  if(ph.k==='exhale') return 1-.60*ease(ph.p);
+  return .40;
+}
+function updateCoherence(){
+  if(!cycleBreathRates.length){coherence=0;return 0;}
+  const inBand=cycleBreathRates.filter(b=>b>=RES_MIN&&b<=RES_MAX).length;
+  coherence=inBand/cycleBreathRates.length;
+  if(coherence>sessionBest) sessionBest=coherence;
+  return coherence;
+}
+const pct=v=>Math.round(v*100)+'%';
+
+/* audio: synthesised live, nothing fetched */
+function initAudio(){
+  if(acc) return true;
+  const AC=window.AudioContext||window.webkitAudioContext;
+  if(!AC) return false;
+  acc=new AC();
+  master=acc.createGain(); master.gain.value=+$('vol').value/100*.45;
+  const comp=acc.createDynamicsCompressor();
+  master.connect(comp); comp.connect(acc.destination);
+  return true;
+}
+function startDrone(){
+  if(!acc||drone) return;
+  const g1=acc.createGain(), g2=acc.createGain(), g3=acc.createGain();
+  const lp=acc.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=400; lp.Q.value=1.1;
+  [g1,g2,g3].forEach(g=>{g.gain.value=0;g.connect(lp)});
+  lp.connect(master);
+  const o1=acc.createOscillator(); o1.type='sine';     o1.frequency.value=110;
+  const o2=acc.createOscillator(); o2.type='triangle'; o2.frequency.value=164.81;
+  const o3=acc.createOscillator(); o3.type='sine';     o3.frequency.value=220.4;
+  o1.connect(g1); o2.connect(g2); o3.connect(g3);
+  o1.start();o2.start();o3.start();
+  const t=acc.currentTime;
+  g1.gain.linearRampToValueAtTime(.46,t+2.6);
+  g2.gain.linearRampToValueAtTime(.20,t+3.0);
+  g3.gain.linearRampToValueAtTime(.09,t+3.4);
+  drone={o1,o2,o3,g1,g2,g3,lp};
+}
+function stopDrone(){
+  if(!drone||!acc) return;
+  const d=drone, t=acc.currentTime; drone=null;
+  [d.g1,d.g2,d.g3].forEach(g=>g.gain.linearRampToValueAtTime(0,t+1.6));
+  setTimeout(()=>{try{d.o1.stop();d.o2.stop();d.o3.stop()}catch(e){}},1900);
+}
+function tuneDrone(r,ph){
+  if(!drone||!acc) return;
+  const t=acc.currentTime;
+  drone.lp.frequency.setTargetAtTime(340+r*820,t,.22);
+  drone.o3.frequency.setTargetAtTime(220.4*(1+(ph.k==='inhale'?.010:0)),t,.4);
+}
+function blip(f,v,d){
+  if(!acc||!started) return;
+  const o=acc.createOscillator(), g=acc.createGain(), t=acc.currentTime;
+  o.type='sine'; o.frequency.setValueAtTime(f,t);
+  g.gain.setValueAtTime(.0001,t);
+  g.gain.exponentialRampToValueAtTime(v,t+.08);
+  g.gain.exponentialRampToValueAtTime(.0001,t+(d||.9));
+  o.connect(g); g.connect(master); o.start(t); o.stop(t+(d||.9)+.1);
+}
+let spoken='';
+function speak(txt){
+  if(!voiceOn||!txt||txt===spoken||!('speechSynthesis' in window)) return;
+  spoken=txt;
+  try{
+    speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(txt);
+    u.rate=.82; u.pitch=1.0; u.volume=+$('vvol').value/100;
+    speechSynthesis.speak(u);
+  }catch(e){}
+}
+
+/* interference field behind the orb */
+const fc=$('field'), fx=fc.getContext('2d');
+let fieldOff=0;
+function sizeField(){
+  const r=fc.getBoundingClientRect(), d=Math.min(devicePixelRatio||1,2);
+  fc.width=Math.max(1,Math.round(r.width*d));
+  fc.height=Math.max(1,Math.round(r.height*d));
+}
+function drawField(r){
+  const W=fc.width,H=fc.height; if(!W) return;
+  fx.clearRect(0,0,W,H);
+  fieldOff+=.012;
+  const tint=PROTOCOLS[proto].tint, lines=7, base=H*.5;
+  for(let i=0;i<lines;i++){
+    const y=base+(i-(lines-1)/2)*H*.052;
+    const amp=H*.026*(0.4+r*0.9);
+    fx.beginPath();
+    for(let x=0;x<=W;x+=8){
+      const u=x/W;
+      const env=Math.exp(-Math.pow((u-.5)*2.2,2));
+      const yy=y+Math.sin(u*Math.PI*4+fieldOff+i*0.7)*amp*env;
+      x?fx.lineTo(x,yy):fx.moveTo(x,yy);
+    }
+    fx.strokeStyle=`rgba(${tint},${0.05+0.07*r})`;
+    fx.lineWidth=Math.max(1,W*.0016);
+    fx.stroke();
+  }
+}
+
+/* the orb */
+const cv=$('orb'), g=cv.getContext('2d');
+let R=0.4, spin=0;
+const dots=Array.from({length:130},()=>({a:Math.random()*6.283,d:.5+Math.random()*.62,
+  s:Math.random()*.6+.4, sp:.10+Math.random()*.38}));
+function sizeOrb(){
+  const r=cv.getBoundingClientRect(), d=Math.min(devicePixelRatio||1,2);
+  cv.width=Math.max(1,Math.round(r.width*d));
+  cv.height=Math.max(1,Math.round(r.height*d));
+}
+function drawOrb(ph){
+  const W=cv.width,H=cv.height; if(!W) return;
+  const cx=W/2, cy=H/2, base=Math.min(W,H)*.30, rr=base*(.60+R*.54);
+  g.clearRect(0,0,W,H);
+  g.globalCompositeOperation='lighter';
+  const tint=PROTOCOLS[proto].tint;
+  spin+=.0014;
+  const halo=g.createRadialGradient(cx,cy,rr*.3,cx,cy,rr*1.95);
+  halo.addColorStop(0,`rgba(${tint},${.14+R*.20})`);
+  halo.addColorStop(1,'rgba(0,0,0,0)');
+  g.fillStyle=halo; g.beginPath(); g.arc(cx,cy,rr*1.95,0,7); g.fill();
+  for(const p of dots){
+    p.a+=.0015*p.sp;
+    const d=rr*p.d*(.92+R*.22)*(1+coherence*.14);
+    const x=cx+Math.cos(p.a+spin)*d, y=cy+Math.sin(p.a*1.11+spin)*d*.95;
+    const sz=Math.max(.7,(W*.0044)*p.s*(.55+R*.85));
+    g.fillStyle=`rgba(200,230,255,${.08+.34*p.s*(.5+coherence*.5)})`;
+    g.beginPath(); g.arc(x,y,sz,0,7); g.fill();
+  }
+  const core=g.createRadialGradient(cx,cy,0,cx,cy,rr);
+  core.addColorStop(0,`rgba(255,255,255,${.50+R*.42})`);
+  core.addColorStop(.34,`rgba(${tint},${.26+R*.30})`);
+  core.addColorStop(.78,`rgba(124,92,255,${.08+R*.10})`);
+  core.addColorStop(1,'rgba(0,0,0,0)');
+  g.fillStyle=core; g.beginPath(); g.arc(cx,cy,rr,0,7); g.fill();
+  g.strokeStyle=`rgba(${tint},${.26+R*.36})`;
+  g.lineWidth=Math.max(1.2,W*.0034);
+  g.beginPath(); g.arc(cx,cy,rr,0,7); g.stroke();
+  if(coherence>0){
+    g.strokeStyle=`rgba(255,213,106,${.35+coherence*.5})`;
+    g.lineWidth=Math.max(1.4,W*.0040);
+    g.beginPath(); g.arc(cx,cy,rr*1.16,-Math.PI/2,-Math.PI/2+coherence*6.283); g.stroke();
+  }
+  g.globalCompositeOperation='source-over';
+}
+
+/* one loop */
+function frame(now){
+  requestAnimationFrame(frame);
+  if(!lastT) lastT=now;
+  const dt=Math.min(.1,(now-lastT)/1000); lastT=now;
+  if(running){
+    elapsed+=dt;
+    const cl=cycleLen();
+    const c=Math.floor(elapsed/cl);
+    if(c>cycles){
+      cycles=c;
+      cycleBreathRates.push(60/cl);
+      updateCoherence();
+      if(c%3===0) blip(680,.045,.5);
+    }
+  }
+  const ph=phaseAt(elapsed);
+  R+=(radiusOf(ph)-R)*.16;
+  if(ph.k!==lastPhase){
+    lastPhase=ph.k;
+    $('phase').textContent = running?PHASES[ph.k]:'Ready when you are';
+    $('sub').textContent = running?subline(ph.k):PROTOCOLS[proto].lead;
+    if(running){
+      if(ph.k==='inhale') speak('Breathe in');
+      else if(ph.k==='exhale') speak('Breathe out');
+      blip(ph.k==='inhale'?523.25:ph.k==='exhale'?392:329.63,.03,.7);
+    }
+  }
+  if(running) tuneDrone(R,ph);
+  if(running&&lenMin>0) $('ringBar').style.width=Math.min(100,elapsed/(lenMin*60)*100)+'%';
+  const s=Math.floor(elapsed), c=updateCoherence();
+  $('count').textContent=`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')} · cycle ${cycles} · coherence ${cycles?pct(c):'—'}`;
+  drawField(R);
+  drawOrb(ph);
+  if(running&&lenMin>0&&elapsed>=lenMin*60) complete();
+}
+const SUBLINES={
+  inhale:['Let the breath fill you','Rising, easily','Slow and wide','Take what you need'],
+  hold:['Rest here','Nothing to do','Stay, softly','Let it settle'],
+  exhale:['Let it go','Longer, softer','Release the day','Sink a little'],
+  hold2:['Empty, briefly','Pause before the next','Space','Quiet']
+};
+function subline(k){const a=SUBLINES[k]||['Breathe'];return a[cycles%a.length];}
+
+/* session lifecycle */
+async function begin(){
+  if(!initAudio()) $('status').textContent='Audio unavailable — the visual guide still works.';
+  else if(acc.state==='suspended') await acc.resume();
+  started=true; running=true; elapsed=0; cycles=0;
+  cycleBreathRates=[]; coherence=0; sessionBest=0; lastPhase=''; spoken=''; lastT=0;
+  currentRec={sessions:0,reson:0,best:0,longest:0,morning:false,evening:false,noVoice:false};
+  S.qday=today(); S.qrec=currentRec;
+  startDrone();
+  $('ringBar').style.width='0%';
+  speak(PROTOCOLS[proto].lead);
+  $('status').textContent=PROTOCOLS[proto].n+' · '+PROTOCOLS[proto].inhale+'-'+PROTOCOLS[proto].hold+'-'+PROTOCOLS[proto].exhale;
+}
+function complete(){
+  running=false; stopDrone();
+  if('speechSynthesis' in window){try{speechSynthesis.cancel()}catch(e){}}
+  [523.25,659.25,783.99,1046.5].forEach((f,i)=>setTimeout(()=>blip(f,.06,.8),i*260));
+  settle(true);
+  $('phase').textContent='Complete';
+  $('sub').textContent='Sit for a moment before you move.';
+}
+function endEarly(){
+  const mins=elapsed/60;
+  running=false; stopDrone();
+  if('speechSynthesis' in window){try{speechSynthesis.cancel()}catch(e){}}
+  if(mins>=1) settle(false); else $('status').textContent='Ended under a minute — nothing recorded.';
+  $('phase').textContent='Ready when you are';
+  $('sub').textContent=PROTOCOLS[proto].lead;
+}
+function settle(finished){
+  const mins=Math.max(1,Math.round(elapsed/60));
+  const c=updateCoherence();
+  S.days[today()]=(S.days[today()]||0)+mins;
+  S.sessions++; S.minutes+=mins;
+  if(c>S.best) S.best=c;
+  const prevTier=S.tier;
+  const passed=TIERS.map((t,i)=>({t,i})).filter(o=>c>=o.t.gate&&mins>=o.t.needs).pop();
+  if(passed&&passed.i+1>S.tier) S.tier=passed.i+1;
+  S.history.unshift({d:new Date().toISOString().slice(0,16).replace('T',' '),
+    proto:PROTOCOLS[proto].n,mins,c:Math.round(c*1000)/1000});
+  if(S.history.length>12) S.history=S.history.slice(0,12);
+  const rec=currentRec||{sessions:0,reson:0,best:0,longest:0,morning:false,evening:false,noVoice:false};
+  const before=questsForToday().filter(q=>questDone(q,rec)).length;
+  recordQuest(rec,mins,c);
+  const after=questsForToday().filter(q=>questDone(q,S.qrec)).length;
+  save(); render();
+  if(S.tier>prevTier){
+    blip(880,.07,.9); setTimeout(()=>blip(1174.66,.08,1.1),300);
+    flash($('hTier'));
+    celebrate('Tier '+S.tier+' reached — '+TIERS[S.tier-1].n);
+    $('status').textContent='Tier '+S.tier+' reached — '+TIERS[S.tier-1].n+'. Coherence '+pct(c)+'.';
+  } else if(after>before&&after===3){
+    celebrate('All three of today\u2019s practices complete');
+  } else if(finished){
+    const next=TIERS[S.tier];
+    $('status').textContent = c>=next.gate
+      ? 'Coherence '+pct(c)+' cleared the gate, but a tier needs '+next.needs+' minutes.'
+      : 'Coherence '+pct(c)+'. Gate for '+next.n+' is '+pct(next.gate)+'.';
+  } else {
+    $('status').textContent='Ended early. Coherence '+pct(c)+' over '+mins+' min.';
+  }
+}
+
+/* engagement layer */
+const BADGES=[
+  {id:'first',  ic:'\u25d0', n:'First Breath',    d:'Complete one session',     t:s=>s.sessions>=1},
+  {id:'three',  ic:'\u25d1', n:'Third Sitting',   d:'Three sessions',           t:s=>s.sessions>=3},
+  {id:'ten',    ic:'\u25d5', n:'Ten Sittings',    d:'Ten sessions',             t:s=>s.sessions>=10},
+  {id:'thirty', ic:'\u25cf', n:'Thirty Sittings', d:'Thirty sessions',          t:s=>s.sessions>=30},
+  {id:'hour',   ic:'\u231b', n:'One Hour',        d:'Sixty minutes practised',  t:s=>s.minutes>=60},
+  {id:'fiveh',  ic:'\u29d7', n:'Five Hours',      d:'Three hundred minutes',    t:s=>s.minutes>=300},
+  {id:'streak7',ic:'\u2726', n:'Seven Days',      d:'A seven-day streak',       t:()=>streak()>=7},
+  {id:'streak30',ic:'\u2727',n:'Thirty Days',     d:'A thirty-day streak',      t:()=>streak()>=30},
+  {id:'coh80',  ic:'\u25c7', n:'Steady',          d:'Coherence of 80% or more', t:s=>s.best>=0.80},
+  {id:'coh95',  ic:'\u25c6', n:'Lucid',           d:'Coherence of 95% or more', t:s=>s.best>=0.95},
+  {id:'tier4',  ic:'\u2b21', n:'Stillness',       d:'Reach tier four',          t:s=>s.tier>=4},
+  {id:'tier8',  ic:'\u2b22', n:'Continuity',      d:'Reach the eighth tier',    t:s=>s.tier>=8}
+];
+const QUESTS=[
+  {id:'sit',    n:'Sit once today',             d:'Any length, any protocol'},
+  {id:'reson',  n:'One resonance session',      d:'The 5\u00b75 protocol, three minutes or more'},
+  {id:'coh',    n:'Hold 70% coherence',         d:'In any single session'},
+  {id:'long',   n:'Sit for five minutes',       d:'Unbroken'},
+  {id:'morning',n:'Before the day starts',      d:'Before nine in the morning'},
+  {id:'evening',n:'After the day ends',         d:'After eight in the evening'},
+  {id:'deep',   n:'Eleven minutes',             d:'The long sitting'},
+  {id:'quiet',  n:'Practise with guidance off', d:'Turn the voice off for a full session'}
+];
+function questsForToday(){
+  const k=today(); let seed=0; for(const ch of k) seed=(seed*31+ch.charCodeAt(0))>>>0;
+  const picks=[]; const pool=QUESTS.slice();
+  for(let i=0;i<3;i++){ seed=(seed*1103515245+12345)>>>0; picks.push(pool.splice(seed%pool.length,1)[0]); }
+  return picks;
+}
+function questDone(q,rec){
+  if(!rec) return false;
+  switch(q.id){
+    case 'sit':     return rec.sessions>0;
+    case 'reson':   return rec.reson>0;
+    case 'coh':     return rec.best>=0.70;
+    case 'long':    return rec.longest>=5;
+    case 'deep':    return rec.longest>=11;
+    case 'morning': return rec.morning;
+    case 'evening': return rec.evening;
+    case 'quiet':   return rec.noVoice;
+  }
+  return false;
+}
+function todayRec(){
+  const blank={sessions:0,reson:0,best:0,longest:0,morning:false,evening:false,noVoice:false};
+  return (S.qday===today()&&S.qrec) ? S.qrec : blank;
+}
+let toastT=null;
+function celebrate(msg){
+  const el=$('toastEl');
+  if(!el) return;
+  el.textContent=msg; el.classList.add('on');
+  clearTimeout(toastT);
+  toastT=setTimeout(()=>el.classList.remove('on'),3400);
+  if(acc) [880,1108.7,1318.5].forEach((f,i)=>setTimeout(()=>blip(f,.05,.7),i*130));
+}
+function flash(el){if(!el)return; el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');}
+function renderQuests(){
+  const qs=questsForToday(), rec=todayRec();
+  let n=0;
+  $('questList').innerHTML=qs.map(q=>{
+    const on=questDone(q,rec); if(on) n++;
+    return '<div class="quest '+(on?'on done':'')+'" style="--accent:'+(on?'#8effa8':'#7c5cff')+'">'
+      +'<span class="qbox">'+(on?'\u2713':'')+'</span>'
+      +'<span class="qbody"><b>'+q.n+'</b><i>'+q.d+'</i></span>'
+      +'<span class="qr">'+(on?'done':'+5 \u2726')+'</span></div>';
+  }).join('');
+  $('qProg').textContent=n+' / 3';
+  $('qBar').style.width=(n/3*100)+'%';
+  if(n===3) $('qStatus').textContent='All three complete. Bonus awarded.';
+  return n;
+}
+function renderBadges(){
+  const got=BADGES.filter(b=>{try{return b.t(S)}catch(e){return false}});
+  $('badgeGrid').innerHTML=BADGES.map(b=>{
+    const on=got.indexOf(b)>=0;
+    return '<div class="badge '+(on?'got':'')+'" title="'+b.d+'">'
+      +'<div><div class="bi">'+b.ic+'</div><div class="bl">'+b.n+'</div></div></div>';
+  }).join('');
+  $('badgeCount').textContent = got.length
+    ? got.length+' of '+BADGES.length+' earned — '+got[got.length-1].n+' most recent.'
+    : 'None earned yet.';
+}
+function weekStreak(){
+  let best=0;
+  for(let end=0;end<28;end++){
+    let c=0;
+    for(let i=0;i<7;i++){
+      const d=new Date(); d.setDate(d.getDate()-end-i);
+      if(S.days[d.toISOString().slice(0,10)]) c++;
+    }
+    if(c>=4) best=Math.max(best,Math.floor((end+c)/7));
+  }
+  return best;
+}
+function renderStreaks(){
+  $('nbDay').textContent=streak();
+  $('nbWeek').textContent=weekStreak();
+  $('nbFree').textContent=S.freeStreak||0;
+  let out='';
+  for(let i=13;i>=0;i--){
+    const d=new Date(); d.setDate(d.getDate()-i);
+    out+='<i class="'+(S.days[d.toISOString().slice(0,10)]?'on':'')+'"></i>';
+  }
+  $('dots').innerHTML=out;
+}
+function recordQuest(rec,mins,c){
+  if(!rec) return;
+  rec.sessions++;
+  if(proto==='coherence'&&mins>=3) rec.reson++;
+  if(c>rec.best) rec.best=c;
+  if(mins>rec.longest) rec.longest=mins;
+  const hr=new Date().getHours();
+  if(hr<9) rec.morning=true;
+  if(hr>=20) rec.evening=true;
+  if(!voiceOn) rec.noVoice=true;
+  S.qday=today(); S.qrec=rec;
+}
+
+/* rendering */
+function streak(){
+  let n=0,d=new Date();
+  for(let i=0;i<400;i++){
+    const k=d.toISOString().slice(0,10);
+    if(S.days[k]) n++;
+    else if(i>0) break;
+    d.setDate(d.getDate()-1);
+  }
+  return n;
+}
+function render(){
+  const ti=Math.min(S.tier,TIERS.length)-1, next=TIERS[S.tier];
+  $('hTier').textContent=S.tier;
+  $('hTierName').textContent=TIERS[ti].n;
+  $('hCoh').textContent=S.best?pct(S.best):'—';
+  $('hGate').textContent=next?pct(next.gate):'—';
+  $('hStreak').textContent=streak();
+  $('sStreak').textContent=streak()+' day'+(streak()===1?'':'s');
+  $('sSessions').textContent=S.sessions;
+  $('sMinutes').textContent=Math.round(S.minutes);
+  $('sBest').textContent=S.best?pct(S.best):'—';
+  $('sTier').textContent=S.tier+' · '+TIERS[ti].n;
+  $('tierBar').style.width=(next?Math.min(100,(S.best/next.gate)*100):100)+'%';
+  $('tierNote').textContent = S.sessions===0
+    ? 'Begin a session to establish your first measurement.'
+    : next
+      ? 'Next: '+next.n+' needs coherence '+pct(next.gate)+' held for '+next.needs+' minutes.'
+      : 'All eight tiers reached. What remains is keeping it.';
+  $('tierList').innerHTML=TIERS.map((t,i)=>{
+    const n=i+1, isDone=n<S.tier, isCurrent=(n===S.tier);
+    return '<div class="tier '+(isDone?'done':'')+' '+(isCurrent?'now':'')+' '+(!isDone&&!isCurrent?'locked':'')+'">'
+      +'<span class="num">'+(isDone?'\u2713':n)+'</span>'
+      +'<span class="nm"><b>'+t.n+'</b><i>'+DESCR[t.n]+'</i></span>'
+      +'<span class="gate">'+pct(t.gate)+' · '+t.needs+' min</span></div>';
+  }).join('');
+  const cal=$('cal'), td=today(); let out='';
+  for(let i=13;i>=0;i--){
+    const d=new Date(); d.setDate(d.getDate()-i);
+    const k=d.toISOString().slice(0,10), on=!!S.days[k];
+    out+='<i class="'+(on?'on':'')+(k===td?' today':'')+'" title="'+k+(on?': '+S.days[k]+' min':'')+'">'+d.getDate()+'</i>';
+  }
+  cal.innerHTML=out;
+  $('hist').innerHTML = S.history.length
+    ? S.history.map(h=>'<div style="display:flex;justify-content:space-between;gap:.6rem;border-bottom:1px dashed var(--border);padding:.3rem 0">'
+        +'<span>'+h.d+'</span><span>'+h.proto+'</span><span style="color:var(--text)">'+h.mins+' min · '+pct(h.c)+'</span></div>').join('')
+    : 'No sessions yet. Your first measurement appears here.';
+  renderQuests(); renderBadges(); renderStreaks();
+}
+
+/* wiring */
+$('begin').onclick=begin;
+$('pause').onclick=()=>{
+  if(!started) return;
+  running=!running;
+  $('pause').textContent=running?'Pause':'Resume';
+  if(running){lastT=0; if(!drone) startDrone(); else if(acc) acc.resume();}
+  else{stopDrone(); if('speechSynthesis' in window){try{speechSynthesis.cancel()}catch(e){}}}
+};
+$('endBtn').onclick=endEarly;
+$('voiceBtn').onclick=()=>{
+  voiceOn=!voiceOn;
+  $('voiceBtn').textContent='Guidance: '+(voiceOn?'on':'off');
+  $('voiceBtn').setAttribute('aria-pressed',String(voiceOn));
+  if(!voiceOn&&'speechSynthesis' in window){try{speechSynthesis.cancel()}catch(e){}}
+};
+$('vol').oninput=e=>{if(master) master.gain.setTargetAtTime(+e.target.value/100*.45,acc.currentTime,.1)};
+document.querySelectorAll('[data-proto]').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('[data-proto]').forEach(x=>x.setAttribute('aria-pressed','false'));
+  b.setAttribute('aria-pressed','true');
+  proto=b.dataset.proto; elapsed=0; cycles=0; cycleBreathRates=[]; coherence=0; lastPhase='';
+  $('sub').textContent=PROTOCOLS[proto].lead;
+  if(running){stopDrone(); startDrone(); speak(PROTOCOLS[proto].lead);}
+});
+document.querySelectorAll('[data-len]').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('[data-len]').forEach(x=>x.setAttribute('aria-pressed','false'));
+  b.setAttribute('aria-pressed','true');
+  lenMin=+b.dataset.len;
+});
+$('clearBtn').onclick=function(){
+  if(this.dataset.confirm){
+    S={days:{},sessions:0,minutes:0,best:0,tier:1,history:[],freeStreak:0};
+    save(); render(); this.textContent='Clear my record'; delete this.dataset.confirm;
+    $('status').textContent='Record cleared.';
+  } else {
+    this.dataset.confirm='1'; this.textContent='Remove everything?';
+    setTimeout(()=>{if(this.dataset.confirm){this.textContent='Clear my record';delete this.dataset.confirm;}},4000);
+  }
+};
+addEventListener('resize',()=>{sizeOrb();sizeField();});
+let wasRunning=false;
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden&&running){wasRunning=true;running=false;stopDrone();}
+  else if(!document.hidden&&wasRunning){wasRunning=false;lastT=0;running=true;if(!drone)startDrone();}
+});
+sizeOrb(); sizeField(); render(); requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
